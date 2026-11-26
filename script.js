@@ -1,5 +1,5 @@
 const $=s=>document.querySelectorAll(s),h=document.querySelector('header'),bar=document.querySelector('.bar');
-$('.split-h').forEach(e=>{e.innerHTML=e.textContent.trim().split('|').map((t,i)=>`<span class="ln" style="--d:${i*.12}s"><span>${t}</span></span>`).join('')});
+$('.split-h').forEach(e=>{e.innerHTML=e.innerHTML.trim().split('|').map((t,i)=>`<span class="ln" style="--d:${i*.12}s"><span>${t}</span></span>`).join('')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n,t=performance.now();(function f(x){const p=Math.min((x-t)/1800,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(c.dataset.s||'');if(p<1)requestAnimationFrame(f)})(t)})}}),{threshold:.15});
 $('.rv,.clip,.steps,.split-h,.stats').forEach(e=>io.observe(e));
 addEventListener('scroll',()=>{h.classList.toggle('s',scrollY>40);bar.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';

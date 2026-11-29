@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#faf7f4; --mist:#efe8e2; --taupe:#9a7c71; --taupe-d:#6f5a52;
-  --orange:#f08a3c; --orange-d:#c4631a; --ink:#2a2320;
+  --paper:#ffffff; --mist:#e9e4e0; --taupe:#9a7c71; --taupe-d:#2b2522;
+  --orange:#f08a3c; --orange-d:#c4631a; --ink:#1f1b19;
   --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
   --pad:clamp(20px,5vw,72px);
 }
@@ -29,7 +29,7 @@ h3{font-size:28px;font-weight:400}
 p{max-width:60ch}
 
 /* header */
-header{position:sticky;top:0;z-index:10;background:rgba(250,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mist)}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--mist)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo img{height:34px;width:auto;mix-blend-mode:multiply}
 nav{display:flex;gap:clamp(16px,3vw,40px);font-size:15px;font-weight:400}
@@ -60,9 +60,9 @@ section{padding-block:clamp(64px,9vw,120px)}
 .about p+p{margin-top:20px}
 .about .lead{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.35;font-weight:400;color:var(--taupe-d)}
 
-.disc{background:var(--mist)}
-.disc ul{list-style:none;border-top:1px solid var(--taupe)}
-.disc li{display:grid;grid-template-columns:.6fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--taupe)}
+.disc{border-top:1px solid var(--mist)}
+.disc ul{list-style:none;border-top:1px solid var(--ink)}
+.disc li{display:grid;grid-template-columns:.6fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--mist)}
 .disc li p{font-size:16px}
 
 .projects .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
@@ -82,14 +82,14 @@ section{padding-block:clamp(64px,9vw,120px)}
 .process li::before{content:counter(s);display:block;font-family:var(--serif);font-size:56px;line-height:1;color:var(--orange);margin-bottom:16px}
 .process li p{font-size:16px;margin-top:8px}
 
-.contact{background:var(--taupe-d);color:#f5eee9}
-.contact h2{color:#fff}
+.contact{border-top:1px solid var(--mist);color:var(--ink)}
+.contact h2{color:var(--taupe-d)}
 .contact .lead{margin-top:20px;max-width:34ch}
-.contact a.mail{color:#fff;border-bottom:1px solid var(--orange);text-decoration:none}
+.contact a.mail{color:var(--ink);border-bottom:1px solid var(--orange);text-decoration:none}
 form{display:grid;gap:22px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 label{display:block;font-size:15px;font-weight:400;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.45);padding:8px 0;border-radius:0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(31,27,25,.4);padding:8px 0;border-radius:0}
 select option{color:var(--ink)}
 textarea{resize:vertical;min-height:96px}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
@@ -192,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="process" id="process" style="background:var(--mist)">
+  <section class="process" id="process">
     <div class="wrap">
       <h2>How a project runs</h2>
       <ol>

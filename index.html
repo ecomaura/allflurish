@@ -61,6 +61,19 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .intro .btn{margin-top:44px;display:inline-flex;align-items:center;gap:12px}
 .intro .btn svg{width:20px;height:20px;fill:currentColor}
 
+/* hospitality feature */
+.hospo{border-top:1px solid var(--mist)}
+.hospo .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,96px);align-items:center}
+.eyebrow{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);font-weight:400}
+.hospo h2{margin-top:8px;color:var(--taupe-d)}
+.hospo p{margin-top:28px}
+.stats{display:flex;gap:clamp(32px,5vw,64px);margin-top:48px}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,68px);line-height:1;color:var(--taupe-d)}
+.stats span{display:block;margin-top:10px;font-size:16px;color:var(--taupe-d)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(12px,1.6vw,20px);aspect-ratio:1/1.1}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery img:first-child{grid-row:1/3}
+
 /* sections */
 section{padding-block:clamp(64px,9vw,120px)}
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -107,7 +120,7 @@ footer{padding-block:36px;font-size:14px;color:var(--taupe-d)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media(max-width:860px){
-  .hero .wrap,.split{grid-template-columns:1fr}
+  .hero .wrap,.split,.hospo .wrap{grid-template-columns:1fr}
   .steps-art{max-width:320px}
   .grid{grid-template-columns:1fr}
   .tile:nth-child(2){margin-top:0}
@@ -157,6 +170,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <p>Allflurish is a <strong>multidisciplinary design</strong> firm with a strong backing of 16 years of experience. Equipped with a robust team of design experts led by the founder Manisha Thakkar, the firm has always received a plethora of achievements, acknowledgments, accreditation, and appreciation while working across key cities in the country.</p>
       <a class="btn fill" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Audit call</a>
+    </div>
+  </section>
+
+  <section class="hospo" id="hospitality">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Restaurant</div>
+        <h2>Hospitality interior</h2>
+        <p>With focus to achieve harmony between restaurant interior and architecture with outdoor landscape, an implementation of current trend and material is considered as core element along with the factor of maintaining functionality of the space has turn the output of hospitality project remarkably amazing!</p>
+        <div class="stats">
+          <div><b>16+</b><span>Years of<br>experience</span></div>
+          <div><b>250+</b><span>Projects<br>completed</span></div>
+        </div>
+      </div>
+      <div class="gallery">
+        <img src="assets/hospitality-1.svg" alt="Restaurant interior, main dining area" loading="lazy">
+        <img src="assets/hospitality-2.svg" alt="Restaurant interior, bar detail" loading="lazy">
+        <img src="assets/hospitality-3.svg" alt="Restaurant interior, outdoor seating" loading="lazy">
+      </div>
     </div>
   </section>
 

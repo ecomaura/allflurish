@@ -56,29 +56,32 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 
 /* intro statement */
 .intro{text-align:center;border-top:1px solid var(--mist)}
-.intro p{max-width:30ch;margin-inline:auto;font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,54px);line-height:1.3;color:var(--taupe)}
+.intro p{max-width:52ch;margin-inline:auto;font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.3vw,30px);line-height:1.55;color:var(--taupe)}
 .intro strong{font-weight:500}
 .intro .btn{margin-top:44px;display:inline-flex;align-items:center;gap:12px}
 .intro .btn svg{width:20px;height:20px;fill:currentColor}
 
 /* hospitality feature */
 .hospo{border-top:1px solid var(--mist)}
-.hospo .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,96px);align-items:center}
-.eyebrow{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);font-weight:400}
-.hospo h2{margin-top:8px;color:var(--taupe-d)}
-.hospo p{margin-top:28px}
-.stats{display:flex;gap:clamp(32px,5vw,64px);margin-top:48px}
-.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,68px);line-height:1;color:var(--taupe-d)}
-.stats span{display:block;margin-top:10px;font-size:16px;color:var(--taupe-d)}
-.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(12px,1.6vw,20px);aspect-ratio:1/1.1}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery img:first-child{grid-row:1/3}
+.hospo .top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:end}
+.hospo h2{color:var(--taupe-d)}
+.hospo .top p{font-size:17px}
+.strip{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:clamp(12px,2vw,28px);align-items:end;margin-top:clamp(40px,6vw,72px)}
+.strip figure img{width:100%;display:block;object-fit:cover}
+.strip figure:nth-child(1) img{aspect-ratio:4/5}
+.strip figure:nth-child(2) img{aspect-ratio:1/1}
+.strip figure:nth-child(3) img{aspect-ratio:3/4}
+.strip figcaption{margin-top:12px;font-size:15px;color:var(--taupe-d)}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--ink)}
+.stats div{display:flex;align-items:baseline;gap:18px;padding:26px 0}
+.stats div+div{padding-left:clamp(20px,4vw,48px);border-left:1px solid var(--mist)}
+.stats b{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--taupe-d)}
+.stats span{font-size:16px;line-height:1.35;color:var(--taupe-d)}
+@media(max-width:860px){.hospo .top{grid-template-columns:1fr}.strip{grid-template-columns:1fr}.strip figure img{aspect-ratio:4/3!important}}
 
 /* sections */
 section{padding-block:clamp(64px,9vw,120px)}
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
-.about p+p{margin-top:20px}
-.about .lead{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.35;font-weight:400;color:var(--taupe-d)}
 
 .disc{border-top:1px solid var(--mist)}
 .disc ul{list-style:none;border-top:1px solid var(--ink)}
@@ -139,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Allflurish Space D'Core, home"><img src="assets/logo.jpeg" alt="Allflurish Space D'Core"></a>
     <nav aria-label="Main">
-      <a href="#about">About</a>
+      <a href="#firm">About</a>
       <a href="#disciplines">What we do</a>
       <a href="#projects">Projects</a>
       <a href="#process">Process</a>
@@ -175,30 +178,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section class="hospo" id="hospitality">
     <div class="wrap">
-      <div>
-        <div class="eyebrow">Restaurant</div>
-        <h2>Hospitality interior</h2>
+      <div class="top">
+        <h2>Hospitality interiors</h2>
         <p>With focus to achieve harmony between restaurant interior and architecture with outdoor landscape, an implementation of current trend and material is considered as core element along with the factor of maintaining functionality of the space has turn the output of hospitality project remarkably amazing!</p>
-        <div class="stats">
-          <div><b>16+</b><span>Years of<br>experience</span></div>
-          <div><b>250+</b><span>Projects<br>completed</span></div>
-        </div>
       </div>
-      <div class="gallery">
-        <img src="assets/hospitality-1.svg" alt="Restaurant interior, main dining area" loading="lazy">
-        <img src="assets/hospitality-2.svg" alt="Restaurant interior, bar detail" loading="lazy">
-        <img src="assets/hospitality-3.svg" alt="Restaurant interior, outdoor seating" loading="lazy">
+      <div class="strip">
+        <figure><img src="assets/hospitality-1.svg" alt="Restaurant main dining area" loading="lazy"><figcaption>Dining</figcaption></figure>
+        <figure><img src="assets/hospitality-2.svg" alt="Restaurant bar detail" loading="lazy"><figcaption>Bar</figcaption></figure>
+        <figure><img src="assets/hospitality-3.svg" alt="Restaurant outdoor seating" loading="lazy"><figcaption>Outdoor</figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap split">
-      <h2>One team, from sketch to site</h2>
-      <div>
-        <p class="lead">We treat every space as a whole: layout, materials, light, furniture and the people who will use it.</p>
-        <p>Allflurish brings architecture, interior design and project execution under one roof. That means one point of contact, one design language and no gaps between what is drawn and what gets built.</p>
-        <p>We work on homes, offices and shared spaces, and we take on a limited number of projects at a time so each one gets full attention.</p>
+      <div class="stats">
+        <div><b>16+</b><span>Years of<br>experience</span></div>
+        <div><b>250+</b><span>Projects<br>completed</span></div>
       </div>
     </div>
   </section>

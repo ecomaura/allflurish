@@ -134,7 +134,7 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .stars svg{width:20px;height:20px;fill:var(--orange)}
 .sum p{margin-top:8px;font-size:15px}
 .gr .ctrl{margin-top:28px}
-.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;padding-bottom:4px}
+.track{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;padding-bottom:4px}
 .track::-webkit-scrollbar{display:none}
 .rcard{flex:0 0 min(300px,82%);scroll-snap-align:start;border:1px solid var(--mist);padding:22px;display:flex;flex-direction:column;gap:12px}
 .rcard header{position:static;display:flex;align-items:center;gap:12px;background:none;border:0;backdrop-filter:none}
@@ -142,7 +142,10 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .rcard b{display:block;font-weight:500;font-size:15px;line-height:1.2}
 .rcard time{font-size:13px;color:var(--taupe)}
 .rcard .stars{margin:0}.rcard .stars svg{width:16px;height:16px}
-.rcard p{font-size:15px;line-height:1.55}
+.rcard p{font-size:15px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.rcard.open p{display:block;-webkit-line-clamp:unset}
+.rcard .more{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--orange-d);text-decoration:underline;cursor:pointer}
+.stars svg.off{opacity:.25}
 @media(max-width:860px){.gr .wrap{grid-template-columns:1fr}}
 
 /* sections */
@@ -386,14 +389,9 @@ document.getElementById('f').addEventListener('submit',function(ev){
 // shaped like {"total":59,"reviews":[{"name","date","rating","text"}]} to load live data.
 (function(){
   var REVIEWS_ENDPOINT='';
-  var data={total:59,reviews:[
-    {name:'Dimplekunwar Sola\u2026',date:'2025-04-01',rating:5,text:'We\u2019ve had the pleasure of working with Manisha twice, and both experiences have been fantastic! She completed our site two years\u2026'},
-    {name:'Jalpa Sanghvi',date:'2025-03-27',rating:5,text:'Awesome work of Monisha and team. Best wishes to them. We are happy to receive their services.'},
-    {name:'Sweta Shah',date:'2025-03-27',rating:5,text:'Monisha Thakkar @Allflurish Space Decor brought our vision to life! Beautiful design, impeccable taste, and seamless execution.'},
-    {name:'archana jain agarkar',date:'2025-03-26',rating:5,text:'Manisha is an outstanding designer. Her dedication and focus on detailing makes her work more amazing. Highly recommend\u2026'}
-  ]};
+  var data={total:59,reviews:[{"name": "Vagmi Bhatia", "date": "2025-05-21", "rating": 5, "text": "Same moments for my sis-in-law ( Jethani). Thanks for making our opinions count, Thakkar ma'am. Since your service and consultancy, my folks believe I have good taste."}, {"name": "Soothing Mind", "date": "2025-05-21", "rating": 4, "text": "Budget friendly, kids friendly, elederly- friendly design selection. Executive in record time..very very tidy and fresh kind of work. No .major todfod. Color texture so friendly in terms of maintenance for all that we wanted ...from kitchen to living room and every square inch tells our story..thanks Thakkar ma'am"}, {"name": "Dimplekunwar Solanki", "date": "2025-04-01", "rating": 5, "text": "We’ve had the pleasure of working with Manisha twice, and both experiences have been fantastic! She completed our site two years ago, and her attention to detail, creativity, and professionalism made the entire process seamless. Her designs are not only stunning but also highly functional. We highly recommend her to anyone looking for a talented and reliable interior designer!"}, {"name": "Jalpa Sanghvi", "date": "2025-03-27", "rating": 5, "text": "Awesome work of monisha and team\nBest wishes to them\nWe are happy to receive there services"}, {"name": "Sweta Shah", "date": "2025-03-27", "rating": 5, "text": "Monisha Thakker @Allflurish Space Decor brought our vision to life! Beautiful design, impeccable taste, and seamless execution."}, {"name": "archana jain agarkar", "date": "2025-03-26", "rating": 5, "text": "Manisha is an outstanding designer. Her dedication and focus on detailing makes her work more amazing. Highly recommend All flourish space decor."}, {"name": "Rockers Music", "date": "2025-03-26", "rating": 5, "text": "I hired Allflurish to design my 2BHK, and I'm absolutely thrilled with the results! They listened carefully to my vision and lifestyle, translating them into a space that's both stylish and functional. The design process was smooth, communication was excellent, and the team was incredibly professional. They maximized the available space beautifully, and the quality of the materials and workmanship is top-notch. I highly recommend Allflurish for anyone looking for a talented and reliable interior design company."}, {"name": "shivam chauhan", "date": "2024-09-29", "rating": 5, "text": "Best design given by them for our cafe in rudrapur(uttrakhand). Highly recommend her for designing"}]};
   var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';
-  function stars(n){return '<div class="stars">'+new Array(n+1).join(star)+'</div>';}
+  function stars(n){var o='';for(var k=0;k<5;k++)o+=k<n?star:star.replace('<svg','<svg class="off"');return '<div class="stars" aria-label="'+n+' out of 5 stars">'+o+'</div>';}
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
   function render(d){
     document.getElementById('gstars').outerHTML='<div class="stars" id="gstars" aria-label="5 out of 5 stars">'+new Array(6).join(star)+'</div>';
@@ -401,8 +399,11 @@ document.getElementById('f').addEventListener('submit',function(ev){
     document.getElementById('gtrack').innerHTML=d.reviews.map(function(r){
       return '<article class="rcard"><header><span class="av" aria-hidden="true">'+esc(r.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(r.name)+'</b><time>'+esc(r.date)+'</time></div></header>'+stars(r.rating)+'<p>'+esc(r.text)+'</p></article>';
     }).join('');
+    fit();
   }
+  function fit(){[].forEach.call(document.querySelectorAll('.rcard'),function(c){var p=c.querySelector('p');if(c.querySelector('.more'))return;if(p.scrollHeight>p.clientHeight+1){var b=document.createElement('button');b.type='button';b.className='more';b.textContent='Read more';b.onclick=function(){var o=c.classList.toggle('open');b.textContent=o?'Hide':'Read more';};c.appendChild(b);}});}
   render(data);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.getElementById('gtrack').querySelectorAll('.more').forEach(function(m){m.remove();});fit();});
   if(REVIEWS_ENDPOINT){fetch(REVIEWS_ENDPOINT).then(function(r){return r.json();}).then(function(d){if(d&&d.reviews&&d.reviews.length)render(d);}).catch(function(){});}
   var tr=document.getElementById('gtrack'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(dir){tr.scrollBy({left:dir*320,behavior:rm?'auto':'smooth'});}

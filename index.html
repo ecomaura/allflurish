@@ -77,14 +77,24 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .gallery img{width:100%;height:100%;object-fit:cover}
 .gallery img:first-child{grid-row:1/3}
 
+/* what we do header + commercial */
+.wwd{padding-bottom:0}
+.wwd .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:end}
+.wwd h2{color:var(--taupe-d)}
+.wwd+.hospo{border-top:0;padding-top:clamp(40px,5vw,64px)}
+.comm{border-top:1px solid var(--mist)}
+.comm .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.comm h2{font-size:clamp(32px,3.8vw,52px);line-height:1.15;margin-top:8px;color:var(--taupe-d)}
+.comm p{margin-top:28px}
+.pair{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);align-items:start}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pair img:nth-child(2){margin-top:22%}
+@media(max-width:860px){.wwd .wrap,.comm .wrap{grid-template-columns:1fr}.pair{order:0}}
+
 /* sections */
 section{padding-block:clamp(64px,9vw,120px)}
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
 
-.disc{border-top:1px solid var(--mist)}
-.disc ul{list-style:none;border-top:1px solid var(--ink)}
-.disc li{display:grid;grid-template-columns:.6fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--mist)}
-.disc li p{font-size:16px}
 
 .projects .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,36px)}
@@ -127,8 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .tile:nth-child(2){margin-top:0}
   .process ol{grid-template-columns:1fr 1fr;row-gap:40px}
   .process li:nth-child(2){border:0}
-  .disc li{grid-template-columns:1fr;gap:8px}
-  nav a:not(.cta){display:none}
+    nav a:not(.cta){display:none}
 }
 @media(max-width:520px){.row{grid-template-columns:1fr}.process ol{grid-template-columns:1fr}.process li{border:0}}
 @media(prefers-reduced-motion:reduce){.steps-art path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.tile .ph svg{transition:none}}
@@ -177,6 +186,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section class="wwd" id="disciplines">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p>Interior design, architecture, custom furniture and on-site execution, delivered by one team for homes, workplaces and hospitality spaces.</p>
+    </div>
+  </section>
+
   <section class="hospo" id="hospitality">
     <div class="wrap">
       <div>
@@ -195,16 +211,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
   </section>
-
-  <section class="disc" id="disciplines">
-    <div class="wrap split">
-      <h2>What we do</h2>
-      <ul>
-        <li><h3>Interior design</h3><p>Concepts, space planning, material palettes and detailed drawings for residences, offices and hospitality.</p></li>
-        <li><h3>Architecture</h3><p>Layout changes, structural coordination and façade ideas that set up the interior from the start.</p></li>
-        <li><h3>Furniture and joinery</h3><p>Custom pieces and fitted work, designed to match the space and built to last.</p></li>
-        <li><h3>Execution</h3><p>Site management, vendor coordination and quality checks through to handover.</p></li>
-      </ul>
+  <section class="comm" id="commercial">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Commercial</div>
+        <h2>Value edition of old structure to new with sustainable, modern building elevation design</h2>
+        <p>Mending old structure into complete new look with value edition design of the building with beautiful building elevation providing it in online designing allflurish teams innovative and excellence design skills &amp; dedication and passion to create something unique is reflected in this restaurant design project.</p>
+      </div>
+      <div class="pair">
+        <img src="assets/commercial-1.svg" alt="Commercial building elevation, new facade" loading="lazy">
+        <img src="assets/commercial-2.svg" alt="Commercial building elevation, detail" loading="lazy">
+      </div>
     </div>
   </section>
 

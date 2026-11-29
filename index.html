@@ -109,6 +109,10 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .slide blockquote p{max-width:32ch;font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.2vw,42px);line-height:1.3;color:var(--ink)}
 .slide figcaption{margin-top:28px;font-size:18px;font-weight:400;color:var(--taupe-d)}
 .slide figcaption span{display:block;margin-top:2px;font-size:16px;font-weight:300;font-style:italic;color:var(--taupe)}
+.slide.mid blockquote p{font-size:clamp(22px,2.6vw,34px)}
+.slide.long blockquote p{font-size:clamp(18px,1.9vw,25px);line-height:1.5;max-width:52ch}
+.slide blockquote p{max-width:min(100%,40ch)}
+.slide.long blockquote p{max-width:min(100%,52ch)}
 .testi.single .ctrl{display:none}
 .dots{display:flex;gap:10px;margin-top:20px}
 .dots button{width:10px;height:10px;padding:0;border:1px solid var(--orange);border-radius:50%;background:transparent;cursor:pointer;transition:background .2s}
@@ -273,10 +277,62 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="dots" id="dots" role="group" aria-label="Choose a review"></div>
       </div>
       <div class="slides" id="slides" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Client testimonials">
-        <!-- To add a review, copy a <figure class="slide"> block below. -->
-        <figure class="slide" role="group" aria-roledescription="slide">
+        <!-- To add a review, copy a <figure class="slide mid"> block below. -->
+        <figure class="slide mid" role="group" aria-roledescription="slide">
           <blockquote><p>&ldquo;Very very happy working with her. We are so satisfied. Very hardworking, very unique. Our house feels like home. Great job, Manisha.&rdquo;</p></blockquote>
           <figcaption>Varsha Sundarani<span>Apartment at Tirumala Habitats, Mulund</span></figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;We took online consultation for decor style - paints and furnishings and was very prompt ,accurate superb response We are delighted to receive a good online service from them. Thank you Allflurish team. Highly recommended.&rdquo;</p></blockquote>
+          <figcaption>Kavita Waghmare<span>New Bombay - Vashi President Park</span></figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;We are really happy working with Manisha and her entire team for designing our house and her personal involvement with our house over every minute detail. Allflurish team have done brilliant work in designing of our house!&rdquo;</p></blockquote>
+          <figcaption>Aditya Shetty<span>New Bombay - Ghansoli</span></figcaption>
+        </figure>
+        <figure class="slide long" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;I'll start off by saying that we absolutely loved working with you. The Hall's dome structure is magnificent to start with. Really great work on your behalf to pull off something like that. The cantilever-style drawers/desk in the bedroom along with the false ceiling design is also remarkable. Even the use of color coding is accurate. Last but not least, the two texture wall designs are simply gorgeous. I always recommend your name to anyone who asks me for good and reliable interior services provider&rdquo;</p></blockquote>
+          <figcaption>Bipin Kandalgaonkar</figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Positive: Professionalism, Punctuality, Value<br>They have delivered on time and are great value for money . Very professional in their approach&rdquo;</p></blockquote>
+          <figcaption>Roy Kodali<span>Vizag - Villa Interior decorating 9000sqft</span></figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Amazing Work! Loved the designs. Manisha really put in great efforts to get interiors designed better than we could expect. Exceptional support ! Totally Recommend it&rdquo;</p></blockquote>
+          <figcaption>VRAJ PATEL<span>Gujrat- Palanpur 5000 sqft Villa with exterior landscape</span></figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;The work was done perfectly in time and with good finishing work....the model shown before the work done and after the work done was precise. It was also budget friendly .Helped me making my home the heaven I dreamt of.Overall I loved the service . Thank you&rdquo;</p></blockquote>
+          <figcaption>Mrs S.J.Shah<span>Vashi - New Bombay</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;With a through knowledge of space saving and vastu we got total satisfaction in making up our showroom&rdquo;</p></blockquote>
+          <figcaption>Mr.Rukhana<span>Pooja/Ferina Jewellers Mulund-West</span></figcaption>
+        </figure>
+        <figure class="slide long" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;We being old client of AllFlurish- Manisha We belive she understands our tests and requirements But her innovative way of working with latest technology,material application and artistic touch to her designs is really remarkable. From designing till handover AllFlurish team is dedicatedly involved which is appreciated. We wish AllFlurish best luck&rdquo;</p></blockquote>
+          <figcaption>Mr. Abhishek<span>Office - Builders &amp; Developers Vashi- NAVI Mumbai</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Great service in the past&rdquo;</p></blockquote>
+          <figcaption>Mr.Gala<span>Viraj Jewellers Ghatkopar</span></figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Trustworthy, Thoughtful &amp; Timely! Reliable and Thoroughly professional.<br>They did our restaurant and we still get rave reviews from our customers.&rdquo;</p></blockquote>
+          <figcaption>JIJITH MENON<span>FAT Theory Restaurant Food &amp; Taste Theory - Ghatkopar - Phinix Mall kurla</span></figcaption>
+        </figure>
+        <figure class="slide mid" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Very good interior design done for our villa at Gujrat it is been five years but we still like the elegant ambiance designed by Manisha Thakkar<br>Sustains,high end ,functional and exclusive design&rdquo;</p></blockquote>
+          <figcaption>Nikunj Thakker<span>Villa - Gujarat</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Amazing work n exceution...best interior done at my villa, very approachable n reliable team...&rdquo;</p></blockquote>
+          <figcaption>Roma Tagore<span>Villa</span></figcaption>
+        </figure>
+        <figure class="slide" role="group" aria-roledescription="slide">
+          <blockquote><p>&ldquo;Amazing design, execution, follow up was superb as well , delivery in time, had a great experience.&rdquo;</p></blockquote>
+          <figcaption>Akshay Mhatre<span>Kiosk-Bistro - Airoli Thane</span></figcaption>
         </figure>
       </div>
     </div>

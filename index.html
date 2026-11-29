@@ -111,21 +111,45 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 @media(max-width:860px){.testi .wrap{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
 
+/* portfolio */
+.port .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.port h2{color:var(--taupe-d)}
+.pgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(280px,30vw,440px));gap:clamp(16px,2vw,28px)}
+.work{display:flex;flex-direction:column;text-decoration:none;min-height:0}
+.work .im{flex:1;min-height:0;overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work:hover img{transform:scale(1.03)}
+.work h3{margin-top:14px;font-size:24px;color:var(--taupe-d)}
+.work span{font-size:14px;color:var(--taupe)}
+.work:nth-child(1){grid-row:1/3}
+.work:nth-child(4){grid-column:2/4}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr;grid-template-rows:none}.work:nth-child(1){grid-row:auto}.work:nth-child(4){grid-column:auto}.work .im{flex:none;aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.work img{transition:none}}
+
+/* google reviews */
+.gr{border-top:1px solid var(--mist)}
+.gr .wrap{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,5vw,64px);align-items:center;min-width:0}
+.gr h2{font-size:clamp(34px,3.6vw,48px);color:var(--taupe-d)}
+.stars{display:flex;gap:3px;margin-top:10px}
+.stars svg{width:20px;height:20px;fill:var(--orange)}
+.sum p{margin-top:8px;font-size:15px}
+.gr .ctrl{margin-top:28px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 min(300px,82%);scroll-snap-align:start;border:1px solid var(--mist);padding:22px;display:flex;flex-direction:column;gap:12px}
+.rcard header{position:static;display:flex;align-items:center;gap:12px;background:none;border:0;backdrop-filter:none}
+.av{width:38px;height:38px;border-radius:50%;background:var(--taupe);color:#fff;display:grid;place-items:center;font-weight:400}
+.rcard b{display:block;font-weight:500;font-size:15px;line-height:1.2}
+.rcard time{font-size:13px;color:var(--taupe)}
+.rcard .stars{margin:0}.rcard .stars svg{width:16px;height:16px}
+.rcard p{font-size:15px;line-height:1.55}
+@media(max-width:860px){.gr .wrap{grid-template-columns:1fr}}
+
 /* sections */
 section{padding-block:clamp(64px,9vw,120px)}
 .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
 
 
-.projects .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,36px)}
-.tile{text-decoration:none}
-.tile .ph{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--c)}
-.tile .ph svg{position:absolute;right:-8%;bottom:-6%;width:70%;transition:transform .5s}
-.tile .ph svg path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:6}
-.tile:hover .ph svg{transform:translate(-10px,-10px)}
-.tile h3{margin-top:18px}
-.tile span{font-size:15px;color:var(--taupe-d)}
-.tile:nth-child(2){margin-top:48px}
 
 .process ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:s}
 .process li{counter-increment:s;padding:0 24px 0 0;margin-right:24px;border-right:1px solid var(--mist)}
@@ -153,15 +177,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){
   .hero .wrap,.split,.hospo .wrap{grid-template-columns:1fr}
   .steps-art{max-width:320px}
-  .grid{grid-template-columns:1fr}
-  .tile:nth-child(2){margin-top:0}
-  .process ol{grid-template-columns:1fr 1fr;row-gap:40px}
+      .process ol{grid-template-columns:1fr 1fr;row-gap:40px}
   .process li:nth-child(2){border:0}
     nav a:not(.cta){display:none}
 }
 @media(max-width:520px){.row{grid-template-columns:1fr}.process ol{grid-template-columns:1fr}.process li{border:0}}
-@media(prefers-reduced-motion:reduce){.steps-art path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.tile .ph svg{transition:none}}
-</style>
+@media(prefers-reduced-motion:reduce){.steps-art path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}</style>
 </head>
 <body>
 
@@ -245,29 +266,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="projects" id="projects">
+  <section class="port" id="projects">
     <div class="wrap">
       <div class="head">
-        <h2>Selected projects</h2>
-        <p>Three kinds of space we design most often. Full project galleries will go here.</p>
+        <h2>Portfolio</h2>
+        <a class="btn line" href="#contact">View all projects</a>
       </div>
-      <div class="grid">
-        <a class="tile" href="#contact" style="--c:#b89a8e">
-          <div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 0v70h60v60h70"/></svg></div>
-          <h3>Residences</h3><span>Apartments, villas and penthouses</span>
-        </a>
-        <a class="tile" href="#contact" style="--c:#6f5a52">
-          <div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 0v70h60v60h70"/></svg></div>
-          <h3>Offices</h3><span>Workplaces for growing teams</span>
-        </a>
-        <a class="tile" href="#contact" style="--c:#e9b48a">
-          <div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 0v70h60v60h70"/></svg></div>
-          <h3>Clubhouses and showflats</h3><span>Shared and sales-ready spaces</span>
-        </a>
+      <div class="pgrid">
+        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-1.svg" alt="Co-working space interior" loading="lazy"></div><h3>Co-working space</h3><span>July 4, 2025</span></a>
+        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-2.svg" alt="Residence at Hyderabad" loading="lazy"></div><h3>Residence at Hyderabad</h3><span>June 23, 2025</span></a>
+        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-3.svg" alt="Piramal Revanta apartment" loading="lazy"></div><h3>Piramal Revanta</h3><span>June 23, 2025</span></a>
+        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-4.svg" alt="Studio apartment" loading="lazy"></div><h3>Studio apartment</h3><span>June 23, 2025</span></a>
       </div>
     </div>
   </section>
-
   <section class="process" id="process">
     <div class="wrap">
       <h2>How a project runs</h2>
@@ -297,6 +309,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <figcaption>Varsha Sundarani<span>Apartment at Tirumala Habitats, Mulund</span></figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="gr" id="reviews">
+    <div class="wrap">
+      <div class="sum">
+        <h2>Excellent</h2>
+        <div id="gstars" aria-label="5 out of 5 stars"></div>
+        <p id="gtotal">Based on 59 Google reviews</p>
+        <div class="ctrl">
+          <button type="button" id="gprev" aria-label="Previous reviews"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="gnext" aria-label="Next reviews"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="gtrack" tabindex="0" aria-label="Google reviews"></div>
     </div>
   </section>
 
@@ -354,6 +381,33 @@ document.getElementById('f').addEventListener('submit',function(ev){
   document.getElementById('prev').onclick=function(){show(i-1)};
   document.getElementById('next').onclick=function(){show(i+1)};
   show(0);
+})();
+// Google reviews. Static data below; set REVIEWS_ENDPOINT to a JSON URL
+// shaped like {"total":59,"reviews":[{"name","date","rating","text"}]} to load live data.
+(function(){
+  var REVIEWS_ENDPOINT='';
+  var data={total:59,reviews:[
+    {name:'Dimplekunwar Sola\u2026',date:'2025-04-01',rating:5,text:'We\u2019ve had the pleasure of working with Manisha twice, and both experiences have been fantastic! She completed our site two years\u2026'},
+    {name:'Jalpa Sanghvi',date:'2025-03-27',rating:5,text:'Awesome work of Monisha and team. Best wishes to them. We are happy to receive their services.'},
+    {name:'Sweta Shah',date:'2025-03-27',rating:5,text:'Monisha Thakkar @Allflurish Space Decor brought our vision to life! Beautiful design, impeccable taste, and seamless execution.'},
+    {name:'archana jain agarkar',date:'2025-03-26',rating:5,text:'Manisha is an outstanding designer. Her dedication and focus on detailing makes her work more amazing. Highly recommend\u2026'}
+  ]};
+  var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';
+  function stars(n){return '<div class="stars">'+new Array(n+1).join(star)+'</div>';}
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function render(d){
+    document.getElementById('gstars').outerHTML='<div class="stars" id="gstars" aria-label="5 out of 5 stars">'+new Array(6).join(star)+'</div>';
+    document.getElementById('gtotal').textContent='Based on '+d.total+' Google reviews';
+    document.getElementById('gtrack').innerHTML=d.reviews.map(function(r){
+      return '<article class="rcard"><header><span class="av" aria-hidden="true">'+esc(r.name.charAt(0).toUpperCase())+'</span><div><b>'+esc(r.name)+'</b><time>'+esc(r.date)+'</time></div></header>'+stars(r.rating)+'<p>'+esc(r.text)+'</p></article>';
+    }).join('');
+  }
+  render(data);
+  if(REVIEWS_ENDPOINT){fetch(REVIEWS_ENDPOINT).then(function(r){return r.json();}).then(function(d){if(d&&d.reviews&&d.reviews.length)render(d);}).catch(function(){});}
+  var tr=document.getElementById('gtrack'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(dir){tr.scrollBy({left:dir*320,behavior:rm?'auto':'smooth'});}
+  document.getElementById('gprev').onclick=function(){go(-1)};
+  document.getElementById('gnext').onclick=function(){go(1)};
 })();
 </script>
 </body>

@@ -9,199 +9,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#ffffff; --mist:#e9e4e0; --taupe:#9a7c71; --taupe-d:#2b2522;
-  --orange:#f08a3c; --orange-d:#c4631a; --ink:#1f1b19;
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
-  --pad:clamp(20px,5vw,72px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;color:var(--ink);background:var(--paper)}
-img{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--orange-d);outline-offset:3px}
-.wrap{padding-inline:var(--pad);max-width:1320px;margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(34px,4.6vw,60px)}
-h3{font-size:28px;font-weight:400}
-p{max-width:60ch}
-
-/* header */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--mist)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
-.logo img{height:68px;width:auto;mix-blend-mode:multiply}
-nav{display:flex;gap:clamp(16px,3vw,40px);font-size:15px;font-weight:400}
-nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s}
-nav a:hover{border-color:var(--orange)}
-nav a.cta{color:var(--orange-d);border-color:var(--orange)}
-
-/* hero */
-.hero{padding-block:clamp(56px,9vw,120px) clamp(64px,9vw,120px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(46px,7.6vw,112px);color:var(--taupe-d)}
-.hero h1 em{font-style:italic;color:var(--taupe)}
-.hero p{margin-top:32px;font-size:19px}
-.hero .actions{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 30px;border:1px solid var(--orange);text-decoration:none;font-weight:400;font-size:16px;transition:background .2s,color .2s}
-.btn.fill{background:var(--orange);color:#fff}
-.btn.fill:hover{background:var(--orange-d);border-color:var(--orange-d)}
-.btn.line{color:var(--orange-d)}
-.btn.line:hover{background:var(--orange);color:#fff}
-.steps-art{width:100%;height:auto}
-.steps-art path{fill:none;stroke:var(--orange);stroke-width:14;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.2s .3s cubic-bezier(.6,0,.2,1) forwards}
-.steps-art path.b{stroke:var(--taupe);stroke-width:2;animation-delay:1.1s;opacity:.7}
-@keyframes draw{to{stroke-dashoffset:0}}
-
-/* intro statement */
-.intro{border-top:1px solid var(--mist)}
-.intro .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center}
-.intro h2{font-size:clamp(30px,3.6vw,48px);line-height:1.2;color:var(--taupe-d)}
-.intro h2 b{font-weight:500;color:var(--taupe)}
-.intro .body{border-left:2px solid var(--orange);padding-left:clamp(20px,3vw,36px)}
-.intro .btn{margin-top:32px;display:inline-flex;align-items:center;gap:12px}
-.intro .btn svg{width:20px;height:20px;fill:currentColor}
-@media(max-width:860px){.intro .wrap{grid-template-columns:1fr}}
-
-/* hospitality feature */
-.hospo{border-top:1px solid var(--mist)}
-.hospo .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,96px);align-items:center}
-.eyebrow{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);font-weight:400}
-.hospo h2{margin-top:8px;color:var(--taupe-d)}
-.hospo p{margin-top:28px}
-.stats{display:flex;gap:clamp(32px,5vw,64px);margin-top:48px}
-.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,68px);line-height:1;color:var(--taupe-d)}
-.stats span{display:block;margin-top:10px;font-size:16px;color:var(--taupe-d)}
-.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(12px,1.6vw,20px);aspect-ratio:1/1.1}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery img:first-child{grid-row:1/3}
-
-/* what we do header + commercial */
-.wwd{padding-bottom:0}
-.wwd .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:end}
-.wwd h2{color:var(--taupe-d)}
-.wwd+.hospo{border-top:0;padding-top:clamp(40px,5vw,64px)}
-.comm{border-top:1px solid var(--mist)}
-.comm .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.comm h2{font-size:clamp(32px,3.8vw,52px);line-height:1.15;margin-top:8px;color:var(--taupe-d)}
-.comm p{margin-top:28px}
-.pair{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);align-items:start}
-.pair img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.pair img:nth-child(2){margin-top:22%}
-@media(max-width:860px){.wwd .wrap,.comm .wrap{grid-template-columns:1fr}.pair{order:0}}
-
-/* residential sections */
-.resi{border-top:1px solid var(--mist)}
-.resi .head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
-.resi h2{font-size:clamp(32px,3.8vw,52px);line-height:1.15;margin-top:8px;color:var(--taupe-d)}
-.resi .head p{margin:0}
-.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
-.rgrid.three{grid-template-columns:repeat(3,1fr)}
-.rgrid figure{margin:0}
-.rgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.rgrid figcaption{margin-top:10px;font-size:15px;color:var(--taupe-d)}
-.rgrid figcaption span{display:block;font-size:14px;color:var(--taupe)}
-@media(max-width:1000px){.rgrid,.rgrid.three{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:860px){.resi .head{grid-template-columns:1fr}}
-.rgrid.feat{grid-template-columns:repeat(4,1fr)}
-.rgrid.feat figure{display:flex;flex-direction:column}
-.rgrid.feat figure:first-child{grid-column:span 2;grid-row:span 2}
-.rgrid.feat figure:first-child img{aspect-ratio:auto;height:0;flex:1;min-height:0}
-.rgrid.more{margin-top:clamp(12px,1.6vw,20px)}
-@media(max-width:1000px){.rgrid.feat{grid-template-columns:repeat(2,1fr)}.rgrid.feat figure:first-child{grid-column:span 2;grid-row:auto}.rgrid.feat figure:first-child img{aspect-ratio:16/9;height:auto;flex:none}}
-@media(max-width:480px){.rgrid.feat{grid-template-columns:1fr}.rgrid.feat figure:first-child{grid-column:auto}}
-@media(max-width:480px){.rgrid,.rgrid.three{grid-template-columns:1fr}}
-
-/* testimonials */
-.testi{border-top:1px solid var(--mist)}
-.testi .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(32px,6vw,96px);align-items:start}
-.testi h2{color:var(--taupe-d)}
-.ctrl{display:flex;align-items:center;gap:16px;margin-top:40px}
-.ctrl button{width:48px;height:48px;border:1px solid var(--orange);background:transparent;color:var(--orange-d);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
-.ctrl button:hover{background:var(--orange);color:#fff}
-.ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-.count{font-family:var(--serif);font-size:22px;min-width:4.5ch;text-align:center;color:var(--taupe-d)}
-.testi .wrap>*{min-width:0}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.slides::-webkit-scrollbar{display:none}
-.slides:focus-visible{outline:2px solid var(--orange);outline-offset:6px}
-.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding-right:clamp(0px,2vw,24px);box-sizing:border-box}
-.slide::before{content:"";display:block;width:72px;height:2px;background:var(--orange);margin-bottom:32px}
-.slide blockquote p{max-width:32ch;font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.2vw,42px);line-height:1.3;color:var(--ink)}
-.slide figcaption{margin-top:28px;font-size:18px;font-weight:400;color:var(--taupe-d)}
-.slide figcaption span{display:block;margin-top:2px;font-size:16px;font-weight:300;font-style:italic;color:var(--taupe)}
-.slide.mid blockquote p{font-size:clamp(22px,2.6vw,34px)}
-.slide.long blockquote p{font-size:clamp(18px,1.9vw,25px);line-height:1.5;max-width:52ch}
-.slide blockquote p{max-width:min(100%,40ch)}
-.slide.long blockquote p{max-width:min(100%,52ch)}
-.testi.single .ctrl{display:none}
-.dots{display:flex;gap:10px;margin-top:20px}
-.dots button{width:10px;height:10px;padding:0;border:1px solid var(--orange);border-radius:50%;background:transparent;cursor:pointer;transition:background .2s}
-.dots button[aria-current="true"]{background:var(--orange)}
-.testi.single .dots{display:none}
-@media(max-width:860px){.testi .wrap{grid-template-columns:1fr}}
-
-/* portfolio */
-.port .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
-.port h2{color:var(--taupe-d)}
-.pgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(280px,30vw,440px));gap:clamp(16px,2vw,28px)}
-.work{display:flex;flex-direction:column;text-decoration:none;min-height:0}
-.work .im{flex:1;min-height:0;overflow:hidden}
-.work img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.work:hover img{transform:scale(1.03)}
-.work h3{margin-top:14px;font-size:24px;color:var(--taupe-d)}
-.work span{font-size:14px;color:var(--taupe)}
-.work:nth-child(1){grid-row:1/3}
-.work:nth-child(4){grid-column:2/4}
-@media(max-width:860px){.pgrid{grid-template-columns:1fr;grid-template-rows:none}.work:nth-child(1){grid-row:auto}.work:nth-child(4){grid-column:auto}.work .im{flex:none;aspect-ratio:4/3}}
-@media(prefers-reduced-motion:reduce){.work img{transition:none}}
-
-/* reviews widget (Trustindex) */
-.gr{border-top:1px solid var(--mist)}
-
-/* sections */
-section{padding-block:clamp(64px,9vw,120px)}
-.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
-
-
-
-
-.contact{border-top:1px solid var(--mist);color:var(--ink)}
-.contact h2{color:var(--taupe-d)}
-.contact .lead{margin-top:20px;max-width:34ch}
-.contact a.mail{color:var(--ink);border-bottom:1px solid var(--orange);text-decoration:none}
-form{display:grid;gap:22px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-label{display:block;font-size:15px;font-weight:400;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(31,27,25,.4);padding:8px 0;border-radius:0}
-select option{color:var(--ink)}
-textarea{resize:vertical;min-height:96px}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
-form .btn{justify-self:start;cursor:pointer;font-family:inherit}
-#note{min-height:1.6em;font-size:15px}
-
-footer{padding-block:36px;font-size:14px;color:var(--taupe-d)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media(max-width:860px){
-  .hero .wrap,.split,.hospo .wrap{grid-template-columns:1fr}
-  .steps-art{max-width:320px}
-    nav a:not(.cta){display:none}
-}
-@media(max-width:520px){.row{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.steps-art path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}</style>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Allflurish Space D'Core, home"><img src="assets/logo.jpeg" alt="Allflurish Space D'Core"></a>
-    <nav aria-label="Main">
-      <a href="#firm">About</a>
-      <a href="#disciplines">What we do</a>
-      <a href="#projects">Projects</a>
-      <a class="cta" href="#contact">Start a project</a>
+    <a class="logo" href="index.html" aria-label="Allflurish Space D'Core, home"><img src="assets/logo.jpeg" alt="Allflurish Space D'Core"></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="hospitality.html">Hospitality</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="residential.html">Residential</a>
+      <a href="projects.html">Projects</a>
+      <a class="cta" href="contact.html">Start a project</a>
     </nav>
   </div>
 </header>
@@ -213,8 +35,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h1>Spaces made to <em>flourish.</em></h1>
         <p>Allflurish is a multidisciplinary design firm. We plan, design and build interiors that feel considered in every detail, from the first brief to the day you get the keys.</p>
         <div class="actions">
-          <a class="btn fill" href="#contact">Start a project</a>
-          <a class="btn line" href="#projects">See our work</a>
+          <a class="btn fill" href="contact.html">Start a project</a>
+          <a class="btn line" href="projects.html">See our work</a>
         </div>
       </div>
       <svg class="steps-art" viewBox="0 0 400 480" aria-hidden="true">
@@ -229,7 +51,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>Allflurish is a <b>multidisciplinary design</b> firm with 16 years of experience.</h2>
       <div class="body">
         <p>Equipped with a robust team of design experts led by the founder Manisha Thakkar, the firm has always received a plethora of achievements, acknowledgments, accreditation, and appreciation while working across key cities in the country.</p>
-        <a class="btn fill" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Audit call</a>
+        <a class="btn fill" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Audit call</a> <a class="btn line" href="about.html" style="margin-left:12px">About us</a>
       </div>
     </div>
   </section>
@@ -239,128 +61,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h2>What we do</h2>
       <p>Interior design, architecture, custom furniture and on-site execution, delivered by one team for homes, workplaces and hospitality spaces.</p>
     </div>
-  </section>
-
-  <section class="hospo" id="hospitality">
-    <div class="wrap">
-      <div>
-        <div class="eyebrow">Restaurant</div>
-        <h2>Hospitality interior</h2>
-        <p>With focus to achieve harmony between restaurant interior and architecture with outdoor landscape, an implementation of current trend and material is considered as core element along with the factor of maintaining functionality of the space has turn the output of hospitality project remarkably amazing!</p>
-        <div class="stats">
-          <div><b>16+</b><span>Years of<br>experience</span></div>
-          <div><b>250+</b><span>Projects<br>completed</span></div>
-        </div>
-      </div>
-      <div class="gallery">
-        <img src="assets/hospitality-1.jpg" alt="Restaurant interior, main dining area" loading="lazy">
-        <img src="assets/hospitality-2.jpg" alt="Restaurant interior, bar detail" loading="lazy">
-        <img src="assets/hospitality-3.jpg" alt="Restaurant interior, outdoor seating and bar" loading="lazy">
-      </div>
-    </div>
-  </section>
-  <section class="resi" id="cafe">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="eyebrow">Café and restaurant</div>
-          <h2>More hospitality spaces</h2>
-        </div>
-        <p>Café and restaurant concepts that balance seating density, daylight and character, from planted dining halls to bars and cosy booths.</p>
-      </div>
-      <div class="rgrid feat">
-        <figure><img src="assets/gallery/cafe-dining-greenery.jpg" alt="Rendered café dining hall with long tables, bar stools and green plant walls" loading="lazy"><figcaption>Dining hall<span>Café and restaurant concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/cafe-bar-counter.jpg" alt="Rendered café bar with wooden slat counter and checkerboard floor" loading="lazy"><figcaption>Bar counter<span>Café and restaurant concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/cafe-evening-chandelier.jpg" alt="Rendered café at night with chandelier, brick wall and arched window" loading="lazy"><figcaption>Evening ambience<span>Café and restaurant concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/cafe-booth-pods.jpg" alt="Rendered café booths shaped like houses beside a green wall" loading="lazy"><figcaption>Booth seating<span>Café and restaurant concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/cafe-dining-brick.jpg" alt="Rendered café dining area with exposed brick and pendant lights" loading="lazy"><figcaption>Main dining<span>Café and restaurant concept</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="comm" id="commercial">
-    <div class="wrap">
-      <div>
-        <div class="eyebrow">Commercial</div>
-        <h2>Value edition of old structure to new with sustainable, modern building elevation design</h2>
-        <p>Mending old structure into complete new look with value edition design of the building with beautiful building elevation providing it in online designing allflurish teams innovative and excellence design skills &amp; dedication and passion to create something unique is reflected in this restaurant design project.</p>
-      </div>
-      <div class="pair">
-        <img src="assets/commercial-1.jpg" alt="Renovated commercial building facade, daytime render" loading="lazy">
-        <img src="assets/commercial-2.jpg" alt="Renovated commercial building facade, evening render" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section class="resi" id="offices">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="eyebrow">Office interiors</div>
-          <h2>Workplaces with a clear sense of identity</h2>
-        </div>
-        <p>Cabins, reception areas and work nooks designed to be practical every day and professional in first impressions.</p>
-      </div>
-      <div class="rgrid feat">
-        <figure><img src="assets/gallery/office-director-cabin.jpg" alt="Rendered director cabin with curved white desk, brick wall and glass partition" loading="lazy"><figcaption>Director cabin<span>Office concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/office-cabin-white.jpg" alt="Rendered executive cabin in white and wood with display shelving" loading="lazy"><figcaption>Executive cabin<span>Office concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/office-cabin-gold.jpg" alt="Rendered office cabin with panelled walls, gold mirror and walnut desk" loading="lazy"><figcaption>Cabin with brass accents<span>Office concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/office-reception.jpg" alt="Rendered reception wall with geometric panels and marble door" loading="lazy"><figcaption>Reception<span>Office concept</span></figcaption></figure>
-        <figure><img src="assets/gallery/office-study-nook.jpg" alt="Rendered study nook with skyline line-art cabinetry and glass partition" loading="lazy"><figcaption>Study nook<span>Office concept</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="resi" id="residential">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="eyebrow">Residential</div>
-          <h2>Homes designed in detail before a single wall is touched</h2>
-        </div>
-        <p>Apartments and villas across Mumbai, New Bombay and Pune. Every home starts as a fully rendered concept so you can see materials, lighting and layout before work begins on site.</p>
-      </div>
-      <div class="rgrid">
-        <figure><img src="assets/residential/concept-2bhk-living.jpg" alt="Rendered 2BHK living room with marble feature wall and pink accent chairs" loading="lazy"><figcaption>2BHK apartment<span>Living and prayer area</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-2bhk-dining.jpg" alt="Rendered 2BHK dining area with carved wall relief and swing seat" loading="lazy"><figcaption>2BHK apartment<span>Dining with swing</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-3bhk-living.jpg" alt="Rendered 3BHK living room with white sofas and gold marble wall" loading="lazy"><figcaption>3BHK apartment<span>Living room</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-3bhk-dining.jpg" alt="Rendered 3BHK dining room with rust chairs and ring pendant lights" loading="lazy"><figcaption>3BHK apartment<span>Dining room</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-mehta-living.jpg" alt="Rendered 4BHK living room with cream sofas and green accent chairs" loading="lazy"><figcaption>Mehta residence, New Bombay<span>4BHK living</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-mehta-bedroom.jpg" alt="Rendered bedroom with floral wallpaper and navy accents" loading="lazy"><figcaption>Mehta residence, New Bombay<span>Bedroom</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-pune-bedroom.jpg" alt="Rendered Pune master bedroom with wardrobe wall and window seat" loading="lazy"><figcaption>Residence at Pune<span>Master bedroom</span></figcaption></figure>
-        <figure><img src="assets/residential/concept-pune-teal.jpg" alt="Rendered Pune bedroom with teal mural wall and orange cushions" loading="lazy"><figcaption>Residence at Pune<span>Bedroom</span></figcaption></figure>
-      </div>
-      <div class="rgrid more">
-        <figure><img src="assets/gallery/home-bedroom-green.jpg" alt="Rendered bedroom with green arch headboard panel and city-view curtains" loading="lazy"><figcaption>Bedroom<span>4BHK apartment, Khar</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-tv-study.jpg" alt="Rendered TV wall in marble with built-in study desk" loading="lazy"><figcaption>TV wall and study desk<span>4BHK apartment, Khar</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-living-sofa.jpg" alt="Rendered living room with L-shaped sofa and textured feature wall" loading="lazy"><figcaption>Living room<span>4BHK apartment, Khar</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-bedroom-mint.jpg" alt="Rendered bedroom with geometric wardrobe mirror and mint accents" loading="lazy"><figcaption>Bedroom<span>4BHK apartment, Khar</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-bedroom-grey.jpg" alt="Rendered bedroom with fluted grey wall, arched mirror and wardrobe" loading="lazy"><figcaption>Bedroom<span>Concept render</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-master-green.jpg" alt="Rendered master bedroom with dark green panelled wall and study desk" loading="lazy"><figcaption>Master bedroom<span>Concept render</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-kitchen.jpg" alt="Rendered modular kitchen in grey with built-in oven and hob" loading="lazy"><figcaption>Kitchen<span>Concept render</span></figcaption></figure>
-        <figure><img src="assets/gallery/home-dining-tv.jpg" alt="Rendered dining area beside a marble TV unit with wooden shelving" loading="lazy"><figcaption>Dining and TV unit<span>Concept render</span></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="resi" id="delivered">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="eyebrow">Delivered homes</div>
-          <h2>From concept to completed interiors</h2>
-        </div>
-        <p>A selection of residences we have designed and executed, photographed after handover.</p>
-      </div>
-      <div class="rgrid">
-        <figure><img src="assets/residential/home-villa-bedroom.jpg" alt="Completed villa bedroom with upholstered headboard and hanging chair" loading="lazy"><figcaption>4BHK villa, New Bombay<span>Bedroom</span></figcaption></figure>
-        <figure><img src="assets/residential/home-villa-kitchen.jpg" alt="Completed villa kitchen with marble counter and backlit panels" loading="lazy"><figcaption>4BHK villa, New Bombay<span>Kitchen</span></figcaption></figure>
-        <figure><img src="assets/residential/home-villa-master.jpg" alt="Completed villa bedroom with geometric grey headboard panel" loading="lazy"><figcaption>4BHK villa, New Bombay<span>Master bedroom</span></figcaption></figure>
-        <figure><img src="assets/residential/home-ghatkopar-living.jpg" alt="Completed Ghatkopar living room with grey and olive seating" loading="lazy"><figcaption>2BHK apartment, Ghatkopar<span>Living room</span></figcaption></figure>
-        <figure><img src="assets/residential/home-ghatkopar-balcony.jpg" alt="Completed balcony with wooden ceiling, plants and hanging chair" loading="lazy"><figcaption>2BHK apartment, Ghatkopar<span>Balcony</span></figcaption></figure>
-        <figure><img src="assets/residential/home-ghatkopar-kids.jpg" alt="Completed children's room with bunk bed and study desks" loading="lazy"><figcaption>2BHK apartment, Ghatkopar<span>Children's room</span></figcaption></figure>
-        <figure><img src="assets/residential/home-tirumala-dining.jpg" alt="Completed dining area with gold relief wall and rust chairs" loading="lazy"><figcaption>Tirumala Habitats, 3BHK<span>Dining</span></figcaption></figure>
-        <figure><img src="assets/residential/home-tirumala-living.jpg" alt="Completed living room with jali prayer unit and curved sofa" loading="lazy"><figcaption>Tirumala Habitats, 3BHK<span>Living and prayer unit</span></figcaption></figure>
+      <div class="wrap block">
+      <div class="explore">
+        <a class="card" href="hospitality.html"><div class="im"><img src="assets/hospitality-1.jpg" alt="Restaurant interior with arched windows" loading="lazy"></div><h3>Hospitality</h3><p>Restaurants, bars and cafés.</p><span class="go">Explore &rarr;</span></a>
+        <a class="card" href="commercial.html"><div class="im"><img src="assets/gallery/office-director-cabin.jpg" alt="Director cabin with glass partition" loading="lazy"></div><h3>Commercial</h3><p>Building elevations and offices.</p><span class="go">Explore &rarr;</span></a>
+        <a class="card" href="residential.html"><div class="im"><img src="assets/residential/concept-2bhk-living.jpg" alt="Rendered apartment living room" loading="lazy"></div><h3>Residential</h3><p>Apartments and villas, from concept to handover.</p><span class="go">Explore &rarr;</span></a>
+        <a class="card" href="projects.html"><div class="im"><img src="assets/portfolio-1.jpg" alt="Co-working space interior" loading="lazy"></div><h3>Projects</h3><p>Selected work across all spaces.</p><span class="go">Explore &rarr;</span></a>
       </div>
     </div>
   </section>
@@ -368,17 +74,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="port" id="projects">
     <div class="wrap">
       <div class="head">
-        <h2>Portfolio</h2>
-        <a class="btn line" href="#contact">View all projects</a>
+        <h2>Selected projects</h2>
+        <a class="btn line" href="projects.html">View all projects</a>
       </div>
       <div class="pgrid">
-        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-1.jpg" alt="Co-working space interior" loading="lazy"></div><h3>Co-working space</h3><span>July 4, 2025</span></a>
-        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-2.jpg" alt="Residence at Hyderabad" loading="lazy"></div><h3>Residence at Hyderabad</h3><span>June 23, 2025</span></a>
-        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-3.jpg" alt="Piramal Revanta apartment" loading="lazy"></div><h3>Piramal Revanta</h3><span>June 23, 2025</span></a>
-        <a class="work" href="#contact"><div class="im"><img src="assets/portfolio-4.jpg" alt="Studio apartment bedroom with terrace" loading="lazy"></div><h3>Studio apartment</h3><span>June 23, 2025</span></a>
+        <a class="work" href="commercial.html"><div class="im"><img src="assets/portfolio-1.jpg" alt="Co-working space interior" loading="lazy"></div><h3>Co-working space</h3><span>July 4, 2025</span></a>
+        <a class="work" href="residential.html"><div class="im"><img src="assets/portfolio-2.jpg" alt="Residence at Hyderabad" loading="lazy"></div><h3>Residence at Hyderabad</h3><span>June 23, 2025</span></a>
+        <a class="work" href="residential.html"><div class="im"><img src="assets/portfolio-3.jpg" alt="Piramal Revanta apartment" loading="lazy"></div><h3>Piramal Revanta</h3><span>June 23, 2025</span></a>
+        <a class="work" href="residential.html"><div class="im"><img src="assets/portfolio-4.jpg" alt="Studio apartment bedroom with terrace" loading="lazy"></div><h3>Studio apartment</h3><span>June 23, 2025</span></a>
       </div>
     </div>
   </section>
+
   <section class="testi" id="testimonials">
     <div class="wrap">
       <div>
@@ -458,24 +165,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap split">
-      <div>
-        <h2>Let's design with you</h2>
-        <p class="lead">Share a few details and we will get back to you. Or write to us at <a class="mail" href="mailto:hello@allflurish.com">hello@allflurish.com</a>.</p>
-      </div>
-      <form id="f" novalidate>
-        <div class="row">
-          <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
-          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required></div>
-        </div>
-        <div><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="t">Project type</label>
-          <select id="t" name="type"><option>Residence</option><option>Office</option><option>Clubhouse or showflat</option><option>Other</option></select></div>
-        <div><label for="m">Tell us about the space</label><textarea id="m" name="message"></textarea></div>
-        <button class="btn fill" type="submit">Send details</button>
-        <p id="note" role="status"></p>
-      </form>
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Have a space in mind? Let's talk.</h2>
+      <a class="btn line" href="contact.html">Start a project</a>
     </div>
   </section>
 </main>
@@ -483,64 +176,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>&copy; <span id="y">2026</span> Allflurish Space D'Core</span>
-    <span>Multidisciplinary design firm</span>
+    <div class="footnav"><a href="index.html">Home</a><a href="about.html">About</a><a href="hospitality.html">Hospitality</a><a href="commercial.html">Commercial</a><a href="residential.html">Residential</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></div>
   </div>
 </footer>
 
-<script>
-document.getElementById('y').textContent=new Date().getFullYear();
-// Placeholder: opens the visitor's email app. Replace with a form backend when ready.
-document.getElementById('f').addEventListener('submit',function(ev){
-  ev.preventDefault();
-  var f=ev.target,note=document.getElementById('note');
-  if(!f.name.value.trim()||!f.phone.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)){
-    note.textContent='Please add your name, phone number and a valid email.';return;}
-  var body='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\nType: '+f.type.value+'\n\n'+f.message.value;
-  location.href='mailto:hello@allflurish.com?subject='+encodeURIComponent('New project enquiry')+'&body='+encodeURIComponent(body);
-  note.textContent='Opening your email app to send the details.';
-});
-// Testimonials carousel: native scroll-snap (swipe, trackpad, keys) + buttons, dots, autoplay
-(function(){
-  var sec=document.getElementById('testimonials'),
-      tr=document.getElementById('slides'),
-      sl=[].slice.call(tr.querySelectorAll('.slide')),
-      c=document.getElementById('count'),dots=document.getElementById('dots'),
-      rm=matchMedia('(prefers-reduced-motion: reduce)').matches,i=0,timer=null,paused=false;
-  if(sl.length<2){sec.classList.add('single');return;}
-  sl.forEach(function(el,k){
-    el.setAttribute('aria-label',(k+1)+' of '+sl.length);
-    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Review '+(k+1));
-    d.onclick=function(){go(k);restart();};dots.appendChild(d);
-  });
-  function mark(n){
-    i=n;c.textContent=(i+1)+' / '+sl.length;
-    [].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
-  }
-  function go(n){
-    n=(n+sl.length)%sl.length;
-    tr.scrollTo({left:n*tr.clientWidth,behavior:rm?'auto':'smooth'});
-    mark(n);
-  }
-  var t;tr.addEventListener('scroll',function(){
-    clearTimeout(t);t=setTimeout(function(){
-      var n=Math.round(tr.scrollLeft/tr.clientWidth);if(n!==i)mark(Math.max(0,Math.min(sl.length-1,n)));
-    },60);
-  },{passive:true});
-  window.addEventListener('resize',function(){tr.scrollTo({left:i*tr.clientWidth,behavior:'auto'});});
-  document.getElementById('prev').onclick=function(){go(i-1);restart();};
-  document.getElementById('next').onclick=function(){go(i+1);restart();};
-  tr.addEventListener('keydown',function(e){
-    if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);restart();}
-    if(e.key==='ArrowRight'){e.preventDefault();go(i+1);restart();}
-  });
-  function stop(){clearInterval(timer);timer=null;}
-  function start(){if(rm||paused||timer)return;timer=setInterval(function(){go(i+1);},7000);}
-  function restart(){stop();start();}
-  ['mouseenter','focusin','touchstart'].forEach(function(ev){sec.addEventListener(ev,function(){paused=true;stop();},{passive:true});});
-  ['mouseleave','focusout','touchend'].forEach(function(ev){sec.addEventListener(ev,function(){paused=false;start();},{passive:true});});
-  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
-  mark(0);start();
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

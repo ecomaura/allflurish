@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Allflurish Space D'Core</title>
+<meta name="description" content="Start a project with Allflurish Space D'Core. Share a few details and we will get back to you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 3v8h8v8h8' fill='none' stroke='%23f08a3c' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Allflurish Space D'Core, home"><img src="assets/logo.jpeg" alt="Allflurish Space D'Core"></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <nav id="nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="hospitality.html">Hospitality</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="residential.html">Residential</a>
+      <a href="projects.html">Projects</a>
+      <a class="cta" href="contact.html" aria-current="page">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="contact" id="contact" style="border-top:0">
+    <div class="wrap split">
+      <div>
+        <h1>Let's design with you</h1>
+        <p class="lead">Share a few details and we will get back to you. Or write to us at <a class="mail" href="mailto:hello@allflurish.com">hello@allflurish.com</a>.</p>
+      </div>
+      <form id="f" novalidate>
+        <div class="row">
+          <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+          <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="t">Project type</label>
+          <select id="t" name="type"><option>Residence</option><option>Office</option><option>Clubhouse or showflat</option><option>Other</option></select></div>
+        <div><label for="m">Tell us about the space</label><textarea id="m" name="message"></textarea></div>
+        <button class="btn fill" type="submit">Send details</button>
+        <p id="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="y">2026</span> Allflurish Space D'Core</span>
+    <div class="footnav"><a href="index.html">Home</a><a href="about.html">About</a><a href="hospitality.html">Hospitality</a><a href="commercial.html">Commercial</a><a href="residential.html">Residential</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

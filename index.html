@@ -104,6 +104,13 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .rgrid figcaption span{display:block;font-size:14px;color:var(--taupe)}
 @media(max-width:1000px){.rgrid,.rgrid.three{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){.resi .head{grid-template-columns:1fr}}
+.rgrid.feat{grid-template-columns:repeat(4,1fr)}
+.rgrid.feat figure{display:flex;flex-direction:column}
+.rgrid.feat figure:first-child{grid-column:span 2;grid-row:span 2}
+.rgrid.feat figure:first-child img{aspect-ratio:auto;height:0;flex:1;min-height:0}
+.rgrid.more{margin-top:clamp(12px,1.6vw,20px)}
+@media(max-width:1000px){.rgrid.feat{grid-template-columns:repeat(2,1fr)}.rgrid.feat figure:first-child{grid-column:span 2;grid-row:auto}.rgrid.feat figure:first-child img{aspect-ratio:16/9;height:auto;flex:none}}
+@media(max-width:480px){.rgrid.feat{grid-template-columns:1fr}.rgrid.feat figure:first-child{grid-column:auto}}
 @media(max-width:480px){.rgrid,.rgrid.three{grid-template-columns:1fr}}
 
 /* testimonials */
@@ -252,6 +259,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
   </section>
+  <section class="resi" id="cafe">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Café and restaurant</div>
+          <h2>More hospitality spaces</h2>
+        </div>
+        <p>Café and restaurant concepts that balance seating density, daylight and character, from planted dining halls to bars and cosy booths.</p>
+      </div>
+      <div class="rgrid feat">
+        <figure><img src="assets/gallery/cafe-dining-greenery.jpg" alt="Rendered café dining hall with long tables, bar stools and green plant walls" loading="lazy"><figcaption>Dining hall<span>Café and restaurant concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/cafe-bar-counter.jpg" alt="Rendered café bar with wooden slat counter and checkerboard floor" loading="lazy"><figcaption>Bar counter<span>Café and restaurant concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/cafe-evening-chandelier.jpg" alt="Rendered café at night with chandelier, brick wall and arched window" loading="lazy"><figcaption>Evening ambience<span>Café and restaurant concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/cafe-booth-pods.jpg" alt="Rendered café booths shaped like houses beside a green wall" loading="lazy"><figcaption>Booth seating<span>Café and restaurant concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/cafe-dining-brick.jpg" alt="Rendered café dining area with exposed brick and pendant lights" loading="lazy"><figcaption>Main dining<span>Café and restaurant concept</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="comm" id="commercial">
     <div class="wrap">
       <div>
@@ -262,6 +288,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="pair">
         <img src="assets/commercial-1.jpg" alt="Renovated commercial building facade, daytime render" loading="lazy">
         <img src="assets/commercial-2.jpg" alt="Renovated commercial building facade, evening render" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="resi" id="offices">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Office interiors</div>
+          <h2>Workplaces with a clear sense of identity</h2>
+        </div>
+        <p>Cabins, reception areas and work nooks designed to be practical every day and professional in first impressions.</p>
+      </div>
+      <div class="rgrid feat">
+        <figure><img src="assets/gallery/office-director-cabin.jpg" alt="Rendered director cabin with curved white desk, brick wall and glass partition" loading="lazy"><figcaption>Director cabin<span>Office concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/office-cabin-white.jpg" alt="Rendered executive cabin in white and wood with display shelving" loading="lazy"><figcaption>Executive cabin<span>Office concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/office-cabin-gold.jpg" alt="Rendered office cabin with panelled walls, gold mirror and walnut desk" loading="lazy"><figcaption>Cabin with brass accents<span>Office concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/office-reception.jpg" alt="Rendered reception wall with geometric panels and marble door" loading="lazy"><figcaption>Reception<span>Office concept</span></figcaption></figure>
+        <figure><img src="assets/gallery/office-study-nook.jpg" alt="Rendered study nook with skyline line-art cabinetry and glass partition" loading="lazy"><figcaption>Study nook<span>Office concept</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -284,6 +329,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <figure><img src="assets/residential/concept-mehta-bedroom.jpg" alt="Rendered bedroom with floral wallpaper and navy accents" loading="lazy"><figcaption>Mehta residence, New Bombay<span>Bedroom</span></figcaption></figure>
         <figure><img src="assets/residential/concept-pune-bedroom.jpg" alt="Rendered Pune master bedroom with wardrobe wall and window seat" loading="lazy"><figcaption>Residence at Pune<span>Master bedroom</span></figcaption></figure>
         <figure><img src="assets/residential/concept-pune-teal.jpg" alt="Rendered Pune bedroom with teal mural wall and orange cushions" loading="lazy"><figcaption>Residence at Pune<span>Bedroom</span></figcaption></figure>
+      </div>
+      <div class="rgrid more">
+        <figure><img src="assets/gallery/home-bedroom-green.jpg" alt="Rendered bedroom with green arch headboard panel and city-view curtains" loading="lazy"><figcaption>Bedroom<span>4BHK apartment, Khar</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-tv-study.jpg" alt="Rendered TV wall in marble with built-in study desk" loading="lazy"><figcaption>TV wall and study desk<span>4BHK apartment, Khar</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-living-sofa.jpg" alt="Rendered living room with L-shaped sofa and textured feature wall" loading="lazy"><figcaption>Living room<span>4BHK apartment, Khar</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-bedroom-mint.jpg" alt="Rendered bedroom with geometric wardrobe mirror and mint accents" loading="lazy"><figcaption>Bedroom<span>4BHK apartment, Khar</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-bedroom-grey.jpg" alt="Rendered bedroom with fluted grey wall, arched mirror and wardrobe" loading="lazy"><figcaption>Bedroom<span>Concept render</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-master-green.jpg" alt="Rendered master bedroom with dark green panelled wall and study desk" loading="lazy"><figcaption>Master bedroom<span>Concept render</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-kitchen.jpg" alt="Rendered modular kitchen in grey with built-in oven and hob" loading="lazy"><figcaption>Kitchen<span>Concept render</span></figcaption></figure>
+        <figure><img src="assets/gallery/home-dining-tv.jpg" alt="Rendered dining area beside a marble TV unit with wooden shelving" loading="lazy"><figcaption>Dining and TV unit<span>Concept render</span></figcaption></figure>
       </div>
     </div>
   </section>

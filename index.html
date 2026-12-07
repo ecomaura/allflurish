@@ -91,6 +91,21 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .pair img:nth-child(2){margin-top:22%}
 @media(max-width:860px){.wwd .wrap,.comm .wrap{grid-template-columns:1fr}.pair{order:0}}
 
+/* residential sections */
+.resi{border-top:1px solid var(--mist)}
+.resi .head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.resi h2{font-size:clamp(32px,3.8vw,52px);line-height:1.15;margin-top:8px;color:var(--taupe-d)}
+.resi .head p{margin:0}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
+.rgrid.three{grid-template-columns:repeat(3,1fr)}
+.rgrid figure{margin:0}
+.rgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rgrid figcaption{margin-top:10px;font-size:15px;color:var(--taupe-d)}
+.rgrid figcaption span{display:block;font-size:14px;color:var(--taupe)}
+@media(max-width:1000px){.rgrid,.rgrid.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.resi .head{grid-template-columns:1fr}}
+@media(max-width:480px){.rgrid,.rgrid.three{grid-template-columns:1fr}}
+
 /* testimonials */
 .testi{border-top:1px solid var(--mist)}
 .testi .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -247,6 +262,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="pair">
         <img src="assets/commercial-1.jpg" alt="Renovated commercial building facade, daytime render" loading="lazy">
         <img src="assets/commercial-2.jpg" alt="Renovated commercial building facade, evening render" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="resi" id="residential">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Residential</div>
+          <h2>Homes designed in detail before a single wall is touched</h2>
+        </div>
+        <p>Apartments and villas across Mumbai, New Bombay and Pune. Every home starts as a fully rendered concept so you can see materials, lighting and layout before work begins on site.</p>
+      </div>
+      <div class="rgrid">
+        <figure><img src="assets/residential/concept-2bhk-living.jpg" alt="Rendered 2BHK living room with marble feature wall and pink accent chairs" loading="lazy"><figcaption>2BHK apartment<span>Living and prayer area</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-2bhk-dining.jpg" alt="Rendered 2BHK dining area with carved wall relief and swing seat" loading="lazy"><figcaption>2BHK apartment<span>Dining with swing</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-3bhk-living.jpg" alt="Rendered 3BHK living room with white sofas and gold marble wall" loading="lazy"><figcaption>3BHK apartment<span>Living room</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-3bhk-dining.jpg" alt="Rendered 3BHK dining room with rust chairs and ring pendant lights" loading="lazy"><figcaption>3BHK apartment<span>Dining room</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-mehta-living.jpg" alt="Rendered 4BHK living room with cream sofas and green accent chairs" loading="lazy"><figcaption>Mehta residence, New Bombay<span>4BHK living</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-mehta-bedroom.jpg" alt="Rendered bedroom with floral wallpaper and navy accents" loading="lazy"><figcaption>Mehta residence, New Bombay<span>Bedroom</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-pune-bedroom.jpg" alt="Rendered Pune master bedroom with wardrobe wall and window seat" loading="lazy"><figcaption>Residence at Pune<span>Master bedroom</span></figcaption></figure>
+        <figure><img src="assets/residential/concept-pune-teal.jpg" alt="Rendered Pune bedroom with teal mural wall and orange cushions" loading="lazy"><figcaption>Residence at Pune<span>Bedroom</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="resi" id="delivered">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Delivered homes</div>
+          <h2>From concept to completed interiors</h2>
+        </div>
+        <p>A selection of residences we have designed and executed, photographed after handover.</p>
+      </div>
+      <div class="rgrid">
+        <figure><img src="assets/residential/home-villa-bedroom.jpg" alt="Completed villa bedroom with upholstered headboard and hanging chair" loading="lazy"><figcaption>4BHK villa, New Bombay<span>Bedroom</span></figcaption></figure>
+        <figure><img src="assets/residential/home-villa-kitchen.jpg" alt="Completed villa kitchen with marble counter and backlit panels" loading="lazy"><figcaption>4BHK villa, New Bombay<span>Kitchen</span></figcaption></figure>
+        <figure><img src="assets/residential/home-villa-master.jpg" alt="Completed villa bedroom with geometric grey headboard panel" loading="lazy"><figcaption>4BHK villa, New Bombay<span>Master bedroom</span></figcaption></figure>
+        <figure><img src="assets/residential/home-ghatkopar-living.jpg" alt="Completed Ghatkopar living room with grey and olive seating" loading="lazy"><figcaption>2BHK apartment, Ghatkopar<span>Living room</span></figcaption></figure>
+        <figure><img src="assets/residential/home-ghatkopar-balcony.jpg" alt="Completed balcony with wooden ceiling, plants and hanging chair" loading="lazy"><figcaption>2BHK apartment, Ghatkopar<span>Balcony</span></figcaption></figure>
+        <figure><img src="assets/residential/home-ghatkopar-kids.jpg" alt="Completed children's room with bunk bed and study desks" loading="lazy"><figcaption>2BHK apartment, Ghatkopar<span>Children's room</span></figcaption></figure>
+        <figure><img src="assets/residential/home-tirumala-dining.jpg" alt="Completed dining area with gold relief wall and rust chairs" loading="lazy"><figcaption>Tirumala Habitats, 3BHK<span>Dining</span></figcaption></figure>
+        <figure><img src="assets/residential/home-tirumala-living.jpg" alt="Completed living room with jali prayer unit and curved sofa" loading="lazy"><figcaption>Tirumala Habitats, 3BHK<span>Living and prayer unit</span></figcaption></figure>
       </div>
     </div>
   </section>

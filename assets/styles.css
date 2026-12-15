@@ -225,3 +225,10 @@ header.open .menu-btn .x{display:block}
 .footnav a:hover{text-decoration:underline}
 .wwd .wrap.block{display:block;margin-top:0}
 .wwd{padding-bottom:clamp(64px,9vw,120px)}
+
+.proj{font-size:clamp(22px,2.4vw,30px);font-weight:400;color:var(--taupe-d);margin:clamp(40px,5vw,72px) 0 18px}
+.head+.proj,.head~.proj:first-of-type{margin-top:0}
+.drawings{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.drawings a{color:var(--taupe-d);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.rgrid.awards{align-items:start}
+.rgrid.awards img{aspect-ratio:auto;height:auto}

@@ -249,3 +249,21 @@ header.open .menu-btn .x{display:block}
 .num{font-family:var(--sans);font-weight:300;letter-spacing:0;font-variant-numeric:lining-nums}
 h1,h2,h3,blockquote p{font-variant-numeric:lining-nums}
 .rgrid+.rgrid:not(.more){margin-top:clamp(12px,1.6vw,20px)}
+
+/* ---- separation and underlines ---- */
+:root{--line:#d9d0ca;--tint:#faf6f3}
+/* stronger dividers between sections + light alternating background */
+.resi,.hospo,.comm,.intro,.facts,.sectors-sec,.wwd+.hospo,.page-hero+section{border-top:1px solid var(--line)}
+main>section:not(.cta-band):not(.gr):not(.testi):nth-of-type(even){background:var(--tint)}
+/* orange accent rule under every section heading */
+h2::after{content:"";display:block;width:56px;height:2px;background:var(--orange);margin-top:18px}
+.cta-band h2::after,.page-hero h2::after{display:none}
+/* project titles: full-width underline with an orange accent */
+.proj{position:relative;margin:clamp(56px,6vw,88px) 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.proj::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:2px;background:var(--orange)}
+.head+.proj,.head~.proj:first-of-type{margin-top:0}
+/* sector titles + list bullets */
+.sectors h3{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pdesc li::marker{color:var(--orange)}
+.drawings{padding-top:6px}
+.facts h2::after,.hospo h2::after,.comm h2::after{margin-bottom:24px}

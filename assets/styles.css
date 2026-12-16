@@ -56,7 +56,7 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .hospo h2{margin-top:8px;color:var(--taupe-d)}
 .hospo p{margin-top:28px}
 .stats{display:flex;gap:clamp(32px,5vw,64px);margin-top:48px}
-.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(48px,5vw,68px);line-height:1;color:var(--taupe-d)}
+.stats b{display:block;font-family:var(--sans);font-weight:300;letter-spacing:0;font-size:clamp(48px,5vw,68px);line-height:1;color:var(--taupe-d)}
 .stats span{display:block;margin-top:10px;font-size:16px;color:var(--taupe-d)}
 .gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(12px,1.6vw,20px);aspect-ratio:1/1.1}
 .gallery img{width:100%;height:100%;object-fit:cover}
@@ -106,7 +106,7 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 .ctrl button{width:48px;height:48px;border:1px solid var(--orange);background:transparent;color:var(--orange-d);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 .ctrl button:hover{background:var(--orange);color:#fff}
 .ctrl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-.count{font-family:var(--serif);font-size:22px;min-width:4.5ch;text-align:center;color:var(--taupe-d)}
+.count{font-family:var(--sans);font-size:22px;min-width:4.5ch;text-align:center;color:var(--taupe-d)}
 .testi .wrap>*{min-width:0}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .slides::-webkit-scrollbar{display:none}
@@ -244,3 +244,8 @@ header.open .menu-btn .x{display:block}
 .sectors h3{font-size:clamp(20px,2vw,24px);font-weight:400;color:var(--taupe-d)}
 .sectors p{margin-top:10px;font-size:16px}
 .wwd .wrap.block .sectors{margin-bottom:clamp(40px,5vw,64px)}
+
+/* numbers use the sans (Jost) with lining figures everywhere */
+.num{font-family:var(--sans);font-weight:300;letter-spacing:0;font-variant-numeric:lining-nums}
+h1,h2,h3,blockquote p{font-variant-numeric:lining-nums}
+.rgrid+.rgrid:not(.more){margin-top:clamp(12px,1.6vw,20px)}

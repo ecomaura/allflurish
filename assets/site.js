@@ -63,3 +63,20 @@ if(form)form.addEventListener('submit',function(ev){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
   matchMedia('(min-width: 861px)').addEventListener('change',function(){set(false);});
 })();
+
+// Numbers: set digits in the sans font inside serif headings and quotes
+(function(){
+  var els=document.querySelectorAll('h1,h2,h3,blockquote p');
+  [].forEach.call(els,function(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;
+    while((n=w.nextNode()))if(/\d/.test(n.nodeValue))nodes.push(n);
+    nodes.forEach(function(t){
+      var parts=t.nodeValue.split(/(\S*\d\S*)/),f=document.createDocumentFragment();
+      parts.forEach(function(p,k){
+        if(k%2){var s=document.createElement('span');s.className='num';s.textContent=p;f.appendChild(s);}
+        else if(p)f.appendChild(document.createTextNode(p));
+      });
+      t.parentNode.replaceChild(f,t);
+    });
+  });
+})();

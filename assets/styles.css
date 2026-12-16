@@ -231,3 +231,16 @@ header.open .menu-btn .x{display:block}
 
 @media(max-width:860px){header .wrap{height:92px}.logo img{height:60px}}
 @media(max-width:480px){header .wrap{height:84px}.logo img{height:54px}}
+
+/* ---- content blocks ---- */
+.pdesc{max-width:820px;margin:0 0 28px}
+.pdesc p+p,.pdesc p+ul,.pdesc ul+p{margin-top:16px}
+.pdesc ul{padding-left:20px;margin-bottom:0}
+.pdesc li+li{margin-top:6px}
+.intro .body p+p{margin-top:20px}
+.intro .eyebrow{margin-bottom:8px}
+.sectors-sec{border-top:1px solid var(--mist)}
+.sectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.sectors h3{font-size:clamp(20px,2vw,24px);font-weight:400;color:var(--taupe-d)}
+.sectors p{margin-top:10px;font-size:16px}
+.wwd .wrap.block .sectors{margin-bottom:clamp(40px,5vw,64px)}

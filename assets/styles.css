@@ -3,6 +3,7 @@
   --orange:#f08a3c; --orange-d:#c4631a; --ink:#1f1b19;
   --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
   --pad:clamp(20px,5vw,72px);
+  --line:#d9d0ca; --tint:#faf6f3;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -99,7 +100,7 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 @media(max-width:480px){.rgrid,.rgrid.three{grid-template-columns:1fr}}
 
 /* testimonials */
-.testi{border-top:1px solid var(--mist)}
+.testi{border-top:1px solid var(--line)}
 .testi .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(32px,6vw,96px);align-items:start}
 .testi h2{color:var(--taupe-d)}
 .ctrl{display:flex;align-items:center;gap:16px;margin-top:40px}
@@ -143,7 +144,7 @@ nav a.cta{color:var(--orange-d);border-color:var(--orange)}
 @media(prefers-reduced-motion:reduce){.work img{transition:none}}
 
 /* reviews widget (Trustindex) */
-.gr{border-top:1px solid var(--mist)}
+.gr{border-top:1px solid var(--line)}
 
 /* sections */
 section{padding-block:clamp(64px,9vw,120px)}
@@ -152,7 +153,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 
 
 
-.contact{border-top:1px solid var(--mist);color:var(--ink)}
+.contact{border-top:1px solid var(--line);color:var(--ink)}
 .contact h2{color:var(--taupe-d)}
 .contact .lead{margin-top:20px;max-width:34ch}
 .contact a.mail{color:var(--ink);border-bottom:1px solid var(--orange);text-decoration:none}
@@ -219,7 +220,7 @@ header.open .menu-btn .x{display:block}
 .footnav{display:flex;gap:20px;flex-wrap:wrap}
 .footnav a{text-decoration:none}
 .footnav a:hover{text-decoration:underline}
-.wwd .wrap.block{display:block;margin-top:0}
+.wwd .wrap.block{display:block;margin-top:clamp(40px,5vw,64px)}
 .wwd{padding-bottom:clamp(64px,9vw,120px)}
 
 .proj{font-size:clamp(22px,2.4vw,30px);font-weight:400;color:var(--taupe-d);margin:clamp(40px,5vw,72px) 0 18px}
@@ -251,10 +252,10 @@ h1,h2,h3,blockquote p{font-variant-numeric:lining-nums}
 .rgrid+.rgrid:not(.more){margin-top:clamp(12px,1.6vw,20px)}
 
 /* ---- separation and underlines ---- */
-:root{--line:#d9d0ca;--tint:#faf6f3}
 /* stronger dividers between sections + light alternating background */
 .resi,.hospo,.comm,.intro,.facts,.sectors-sec,.wwd+.hospo,.page-hero+section{border-top:1px solid var(--line)}
 main>section:not(.cta-band):not(.gr):not(.testi):nth-of-type(even){background:var(--tint)}
+.testi{background:var(--tint)}
 /* orange accent rule under every section heading */
 h2::after{content:"";display:block;width:56px;height:2px;background:var(--orange);margin-top:18px}
 .cta-band h2::after,.page-hero h2::after{display:none}
@@ -267,3 +268,9 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--orange
 .pdesc li::marker{color:var(--orange)}
 .drawings{padding-top:6px}
 .facts h2::after,.hospo h2::after,.comm h2::after{margin-bottom:24px}
+
+/* line up side text with the heading text (heading rule = 2px + 18px margin) */
+@media(min-width:861px){
+  .wwd>.wrap:first-child p,.resi .head p{padding-bottom:20px}
+  .port .head .btn{margin-bottom:20px}
+}

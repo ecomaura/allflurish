@@ -1,8 +1,9 @@
 /*!
  * Allflurish Space D'Core - site stylesheet
- * Version: 1.1.0
+ * Version: 1.1.1
  * Updated: 2026-12-17
  * Changelog:
+ *   1.1.1  Add version header and ?v= cache-busting on stylesheet links.
  *   1.1.0  Fix section separation: spacing under "What we do", header text aligned
  *          with heading rules, single divider colour, tinted testimonials.
  *   1.0.1  Add section dividers, alternating backgrounds, heading accent rules,

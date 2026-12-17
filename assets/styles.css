@@ -1,3 +1,14 @@
+/*!
+ * Allflurish Space D'Core - site stylesheet
+ * Version: 1.1.0
+ * Updated: 2026-12-17
+ * Changelog:
+ *   1.1.0  Fix section separation: spacing under "What we do", header text aligned
+ *          with heading rules, single divider colour, tinted testimonials.
+ *   1.0.1  Add section dividers, alternating backgrounds, heading accent rules,
+ *          underlined project titles.
+ * When bumping, update this header AND the ?v= on the stylesheet link in every .html file.
+ */
 :root{
   --paper:#ffffff; --mist:#e9e4e0; --taupe:#9a7c71; --taupe-d:#2b2522;
   --orange:#f08a3c; --orange-d:#c4631a; --ink:#1f1b19;

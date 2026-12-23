@@ -60,8 +60,9 @@ if(form)form.addEventListener('submit',function(ev){
   if(!h||!b)return;
   function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}
   b.addEventListener('click',function(){set(!h.classList.contains('open'));});
+  h.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
-  matchMedia('(min-width: 861px)').addEventListener('change',function(){set(false);});
+  matchMedia('(min-width: 1200px)').addEventListener('change',function(){set(false);});
 })();
 
 // Numbers: set digits in the sans font inside serif headings and quotes

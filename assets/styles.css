@@ -1,6 +1,6 @@
 /*!
  * Allflurish Space D'Core - site stylesheet
- * Version: 1.3.0
+ * Version: 1.4.0
  * Updated: 2026-12-17
  * Changelog:
  *   1.1.1  Add version header and ?v= cache-busting on stylesheet links.
@@ -290,7 +290,7 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--orange
 /* 1.2.0: longer main menu */
 nav a{white-space:nowrap}
 @media(min-width:861px){nav{gap:clamp(14px,1.8vw,32px)}}
-@media(min-width:861px) and (max-width:1199px){
+@media(min-width:861px) and (max-width:1319px){
   .menu-btn{display:grid}
   nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--mist);padding:6px var(--pad) 22px;font-size:17px;z-index:20}
   header.open nav{display:flex}
@@ -303,16 +303,22 @@ nav a{white-space:nowrap}
 .drop{position:relative}
 .drop>a{display:block}
 .sub{display:none}
-@media(min-width:1200px){
+@media(min-width:1320px){
   nav{gap:clamp(12px,1.4vw,26px)}
   .drop>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg)}
   .sub{position:absolute;top:100%;left:-14px;min-width:160px;background:#fff;border:1px solid var(--mist);padding:6px 14px;z-index:20}
   .drop:hover .sub,.drop:focus-within .sub{display:block}
   .sub a{display:block;padding:8px 0}
 }
-@media(max-width:1199px){
+@media(max-width:1319px){
   .sub{display:block;padding-left:18px}
   .sub a{display:block}
 }
 header .wrap{column-gap:24px}
-@media(max-width:1199px){nav#nav{max-height:calc(100vh - 100px);overflow-y:auto}}
+@media(max-width:1319px){nav#nav{max-height:calc(100vh - 100px);overflow-y:auto}}
+
+/* 1.4.0: keep the logo full size beside the longer menu */
+.logo{flex:none}
+.logo img{max-width:none}
+@media(min-width:1320px){header .wrap{max-width:1400px}nav{gap:16px;font-size:14px}}
+@media(min-width:1320px){.logo img{height:52px;width:auto}}

@@ -62,7 +62,7 @@ if(form)form.addEventListener('submit',function(ev){
   b.addEventListener('click',function(){set(!h.classList.contains('open'));});
   h.querySelector('nav').addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
-  matchMedia('(min-width: 1320px)').addEventListener('change',function(){set(false);});
+  matchMedia('(min-width: 1024px)').addEventListener('change',function(){set(false);});
 })();
 
 // Numbers: set digits in the sans font inside serif headings and quotes

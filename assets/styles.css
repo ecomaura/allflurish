@@ -1,6 +1,6 @@
 /*!
  * Allflurish Space D'Core - site stylesheet
- * Version: 1.1.1
+ * Version: 1.2.0
  * Updated: 2026-12-17
  * Changelog:
  *   1.1.1  Add version header and ?v= cache-busting on stylesheet links.
@@ -285,4 +285,15 @@ h2::after{content:"";display:block;width:56px;height:2px;background:var(--orange
 @media(min-width:861px){
   .wwd>.wrap:first-child p,.resi .head p{padding-bottom:20px}
   .port .head .btn{margin-bottom:20px}
+}
+
+/* 1.2.0: longer main menu */
+nav a{white-space:nowrap}
+@media(min-width:861px){nav{gap:clamp(14px,1.8vw,32px)}}
+@media(min-width:861px) and (max-width:1120px){
+  .menu-btn{display:grid}
+  nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--mist);padding:6px var(--pad) 22px;font-size:17px;z-index:20}
+  header.open nav{display:flex}
+  nav a{padding:14px 0;border-bottom:1px solid var(--mist)}
+  nav a.cta{margin-top:14px;text-align:center;border:1px solid var(--orange);padding:12px}
 }

@@ -1,14 +1,28 @@
 var yr=document.getElementById('y');if(yr)yr.textContent=new Date().getFullYear();
-// Placeholder: opens the visitor's email app. Replace with a form backend when ready.
+// Contact form: sent to the inbox through FormSubmit, with an email-app fallback
 var form=document.getElementById('f');
 if(form)form.addEventListener('submit',function(ev){
   ev.preventDefault();
-  var f=ev.target,note=document.getElementById('note');
-  if(!f.name.value.trim()||!f.phone.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)){
+  var f=ev.target,note=document.getElementById('note'),btn=f.querySelector('button[type=submit]');
+  if(!f.elements.name.value.trim()||!f.phone.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)){
     note.textContent='Please add your name, phone number and a valid email.';return;}
-  var body='Name: '+f.name.value+'\nPhone: '+f.phone.value+'\nEmail: '+f.email.value+'\nType: '+f.type.value+'\n\n'+f.message.value;
-  location.href='mailto:hello@allflurish.com?subject='+encodeURIComponent('New project enquiry')+'&body='+encodeURIComponent(body);
-  note.textContent='Opening your email app to send the details.';
+  var data={name:f.elements.name.value,phone:f.phone.value,email:f.email.value,'project type':f.type.value,message:f.message.value,_honey:f._honey.value,_subject:'New project enquiry',_template:'table'};
+  function fail(){
+    var body='Name: '+data.name+'\nPhone: '+data.phone+'\nEmail: '+data.email+'\nType: '+f.type.value+'\n\n'+data.message;
+    note.textContent='Sorry, that did not send. ';
+    var a=document.createElement('a');a.textContent='Email us instead';
+    a.href='mailto:contact@allflurish.com?subject='+encodeURIComponent('New project enquiry')+'&body='+encodeURIComponent(body);
+    note.appendChild(a);
+  }
+  btn.disabled=true;note.textContent='Sending...';
+  fetch('https://formsubmit.co/ajax/contact@allflurish.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(String(j.success)!=='true')return fail();
+      f.reset();note.textContent='Thank you. Your details have been sent.';
+    })
+    .catch(fail)
+    .then(function(){btn.disabled=false;});
 });
 // Testimonials carousel: native scroll-snap (swipe, trackpad, keys) + buttons, dots, autoplay
 (function(){

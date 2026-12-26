@@ -1,6 +1,6 @@
 /*!
  * Allflurish Space D'Core - site stylesheet
- * Version: 1.11.2
+ * Version: 1.12.0
  * Updated: 2026-12-17
  * Changelog:
  *   1.1.1  Add version header and ?v= cache-busting on stylesheet links.
@@ -343,3 +343,9 @@ footer .social{width:100%}
 .social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--orange);color:var(--orange-d)}
 .social a:hover{background:var(--orange-d);border-color:var(--orange-d);color:#fff}
 .social svg{width:20px;height:20px}
+
+/* 1.12.0: floating WhatsApp button */
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.wa-float svg{width:32px;height:32px}
+footer{padding-bottom:96px}
+@media print{.wa-float{display:none}}
